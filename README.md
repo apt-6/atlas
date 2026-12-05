@@ -105,6 +105,11 @@ No framework, no bundler, no runtime dependencies.
 # logic tests (Node 18+)
 node tests/core.test.js
 
+# browser end-to-end checks (needs a server and Playwright)
+python3 -m http.server 8080 --directory docs &
+npm install --no-save playwright && npx playwright install chromium
+BASE=http://127.0.0.1:8080/ node tests/e2e-check.js
+
 # static checks: assets, manifest, CSP, DOM wiring, dataset integrity
 python3 scripts/check_site.py
 

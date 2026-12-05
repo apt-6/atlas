@@ -1,4 +1,15 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "title": "Tor Support Portal",
+      "url": "https://support.torproject.org/",
+      "category": "privacy-anonymity",
+      "type": "web-platform",
+      "description": "Official Tor Project help portal covering installation, bridges, censorship circumvention and operational guidance.",
+      "reviewed": "2026-12-05",
+      "status": "community",
+      "id": "submission-1"
+    }
+  ]
 }

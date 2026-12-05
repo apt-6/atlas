@@ -1,0 +1,80 @@
+name: validate submission
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, '[Submit]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate the issue body
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 scripts/accept_submission.py \
+            --text "$ISSUE_BODY" \
+            --json "$RUNNER_TEMP/result.json" || true
+          cat "$RUNNER_TEMP/result.json"
+
+      - name: Label and comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          RESULT="$RUNNER_TEMP/result.json"
+          STATUS=$(jq -r '.status' "$RESULT")
+
+          for label in submission validated duplicate invalid accepted; do
+            gh label create "$label" --force --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || true
+          done
+          for label in validated duplicate invalid; do
+            gh issue edit "$NUMBER" --remove-label "$label" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || true
+          done
+
+          if [ "$STATUS" = "valid" ]; then
+            gh issue edit "$NUMBER" --add-label validated --repo "$GITHUB_REPOSITORY"
+            {
+              echo "### ✅ URL validated"
+              echo
+              echo "The link is public, canonical and not already listed."
+              echo "A maintainer can apply the \`accepted\` label to publish it."
+              echo
+              echo "**Normalised URL:** \`$(jq -r '.entry.url' "$RESULT")\`"
+            } > "$RUNNER_TEMP/comment.md"
+          elif [ "$STATUS" = "duplicate" ]; then
+            gh issue edit "$NUMBER" --add-label duplicate --repo "$GITHUB_REPOSITORY"
+            {
+              echo "### ⚠️ Already listed"
+              echo
+              jq -r '.errors[]?' "$RESULT" | sed 's/^/- /'
+              echo
+              echo "If the existing entry is wrong or dead, open a report issue instead."
+            } > "$RUNNER_TEMP/comment.md"
+          else
+            gh issue edit "$NUMBER" --add-label invalid --repo "$GITHUB_REPOSITORY"
+            {
+              echo "### ❌ Not accepted yet"
+              echo
+              jq -r '.errors[]?' "$RESULT" | sed 's/^/- /'
+              echo
+              echo "Edit the issue to fix the fields — validation runs again automatically."
+            } > "$RUNNER_TEMP/comment.md"
+          fi
+
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md" --repo "$GITHUB_REPOSITORY"

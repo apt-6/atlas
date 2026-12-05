@@ -1,0 +1,99 @@
+name: publish submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish-submission
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.label.name == 'accepted'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Pillow and the DejaVu fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          python3 -m pip install --quiet "pillow>=10,<12"
+
+      - name: Validate and stage the entry
+        id: validate
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 scripts/accept_submission.py \
+            --text "$ISSUE_BODY" \
+            --write \
+            --id "$NUMBER" \
+            --json "$RUNNER_TEMP/result.json" || true
+          cat "$RUNNER_TEMP/result.json"
+          echo "status=$(jq -r '.status' "$RUNNER_TEMP/result.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild the dataset
+        if: steps.validate.outputs.status == 'valid'
+        run: |
+          python3 scripts/build_data.py --reuse
+          python3 scripts/make_brand.py
+          python3 scripts/check_site.py
+          node tests/core.test.js
+
+      - name: Commit and push
+        if: steps.validate.outputs.status == 'valid'
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/approved.json docs/data/links.json docs/assets
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Publish submission #$NUMBER"
+            git push
+          fi
+
+      - name: Comment the result
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          RESULT="$RUNNER_TEMP/result.json"
+          STATUS=$(jq -r '.status' "$RESULT")
+          if [ "$STATUS" = "valid" ]; then
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "### 🚀 Published
+
+The entry is in \`data/approved.json\` and the dataset has been rebuilt.
+
+- Directory: https://apt-6.github.io/atlas/
+- Commit: https://github.com/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)
+
+Pages refreshes from \`main\` / \`docs\` in about a minute."
+            gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
+          else
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "### Cannot publish
+
+The entry failed validation on the server:
+
+$(jq -r '.errors[]?' "$RESULT" | sed 's/^/- /')
+
+Remove the \`accepted\` label, fix the fields and try again."
+            gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label accepted || true
+          fi

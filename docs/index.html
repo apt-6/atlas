@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS — a curated index of security research</title>
+  <meta name="description" content="A searchable, categorised directory of 6,767 OSINT, threat-intelligence, dark-web monitoring and privacy resources. Reviewed, deduplicated and open for submissions.">
+  <link rel="canonical" href="https://apt-6.github.io/atlas/">
+  <meta property="og:title" content="ATLAS — a curated index of security research">
+  <meta property="og:description" content="6,767 reviewed OSINT, threat-intelligence and privacy resources. Search, filter and submit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apt-6.github.io/atlas/">
+  <meta property="og:image" content="https://apt-6.github.io/atlas/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ATLAS — a curated index of security research">
+  <meta name="twitter:description" content="6,767 reviewed OSINT, threat-intelligence and privacy resources. Search, filter and submit.">
+  <meta name="twitter:image" content="https://apt-6.github.io/atlas/assets/og.png">
+  <meta property="og:site_name" content="ATLAS">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#08090b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#directory">Skip to directory</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./" aria-label="ATLAS home">
+        <img src="assets/logo.svg" width="34" height="34" alt="">
+        <span class="wordmark">ATLAS</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-org">apt-6</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#directory">Directory</a>
+        <a href="#categories">Categories</a>
+        <a href="https://github.com/apt-6/atlas" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" class="btn btn-amber" id="submit-open">Submit a link</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="kicker">Curated security index · <span id="hero-updated">updated 2026</span></p>
+        <h1>An atlas of <span class="accent">security research.</span></h1>
+        <p class="lede">OSINT, threat-intelligence and privacy resources — reviewed, categorised and free of duplicates. Built for analysts, defenders and independent researchers.</p>
+      </div>
+
+      <dl class="stats" aria-label="Directory statistics">
+        <div><dt>Entries</dt><dd id="stat-entries">—</dd></div>
+        <div><dt>Categories</dt><dd id="stat-categories">—</dd></div>
+        <div><dt>Types</dt><dd id="stat-types">—</dd></div>
+      </dl>
+
+      <form class="search" role="search" id="search-form" autocomplete="off">
+        <label class="sr-only" for="q">Search entries</label>
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="m16.2 16.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <input id="q" type="search" placeholder="Search by title, host or description…" aria-describedby="search-note">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="search-clear" id="q-clear" aria-label="Clear search" hidden>&times;</button>
+      </form>
+      <p class="search-note" id="search-note">Search title, host, description, category or type. Press <kbd>/</kbd> to focus.</p>
+    </section>
+
+    <div class="wrap layout">
+      <aside class="sidebar" id="categories" aria-label="Categories">
+        <div class="sidebar-head">
+          <h2>Categories</h2>
+          <button type="button" class="link" id="cat-reset">Reset</button>
+        </div>
+        <ul class="cat-list" id="cat-list"></ul>
+        <p class="sidebar-note">Every listing is a public URL. Inclusion is not an endorsement; some entries are dual-use tools. Use them lawfully and at your own risk.</p>
+      </aside>
+
+      <section class="content" id="directory" aria-label="Directory">
+        <div class="toolbar">
+          <p class="result" id="result" aria-live="polite">Loading the index…</p>
+          <div class="toolbar-controls">
+            <label class="field"><span>Type</span>
+              <select id="type-filter"><option value="">All types</option></select>
+            </label>
+            <label class="field"><span>Sort</span>
+              <select id="sort">
+                <option value="curated">Curated</option>
+                <option value="relevance">Relevance</option>
+                <option value="az">Title A–Z</option>
+                <option value="newest">Newest</option>
+                <option value="host">Host</option>
+              </select>
+            </label>
+            <label class="check" id="onion-field" hidden><input type="checkbox" id="onion-only"> .onion only</label>
+          </div>
+        </div>
+
+        <div class="active-filters" id="active-filters" hidden></div>
+
+        <ul class="entries" id="entries"></ul>
+
+        <div class="empty" id="empty" hidden>
+          <p class="empty-title">Nothing matches that search.</p>
+          <p>Try a shorter term, a different category, or <button type="button" class="link" id="empty-reset">clear the filters</button>.</p>
+        </div>
+
+        <div class="loading" id="loading">
+          <span></span><span></span><span></span>
+          <p>Loading 6,767 entries…</p>
+        </div>
+
+        <div class="load-more-wrap" id="load-wrap" hidden>
+          <button type="button" class="btn" id="load-more">Load more</button>
+          <p class="load-note" id="load-note"></p>
+        </div>
+        <div id="sentinel" aria-hidden="true"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-about">
+        <p><strong>ATLAS</strong> is an <a href="https://github.com/apt-6">apt-6</a> project. Data is generated from <a id="source-link" href="https://github.com/ovulndeveloper/darkweb-monitor-research" target="_blank" rel="noopener">the upstream research index</a>.</p>
+        <p class="muted">Listings are public links collected for defensive security research and education. Inclusion is not endorsement. Some entries are dual-use tools — use them lawfully and at your own risk.</p>
+      </div>
+      <div class="footer-meta">
+        <p id="build-meta">—</p>
+        <p><button type="button" class="link" id="submit-open-2">Submit a link</button> · <a href="https://github.com/apt-6/atlas#readme">About the project</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="submit" class="dialog" aria-labelledby="submit-title">
+    <form method="dialog" class="dialog-close-form">
+      <button class="dialog-close" aria-label="Close">&times;</button>
+    </form>
+    <div class="dialog-body">
+      <p class="kicker">Submission</p>
+      <h2 id="submit-title">Add a resource</h2>
+      <p class="dialog-lede">Submissions open a GitHub issue. A workflow validates the URL, checks for duplicates and stages a pull request for review. Nothing is published automatically.</p>
+
+      <form id="submit-form" novalidate>
+        <label class="form-field" for="f-url"><span>URL <em>*</em></span>
+          <input id="f-url" name="url" type="text" inputmode="url" autocomplete="off" placeholder="https://example.org/tool" aria-describedby="e-url">
+          <small class="err" id="e-url" aria-live="polite"></small>
+        </label>
+        <label class="form-field" for="f-title"><span>Title <em>*</em></span>
+          <input id="f-title" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Project or service name" aria-describedby="e-title">
+          <small class="err" id="e-title" aria-live="polite"></small>
+        </label>
+        <div class="form-row">
+          <label class="form-field" for="f-category"><span>Category <em>*</em></span>
+            <select id="f-category" name="category" aria-describedby="e-category"></select>
+            <small class="err" id="e-category" aria-live="polite"></small>
+          </label>
+          <label class="form-field" for="f-type"><span>Type</span>
+            <select id="f-type" name="type"></select>
+          </label>
+        </div>
+        <label class="form-field" for="f-desc"><span>Description</span>
+          <textarea id="f-desc" name="description" rows="3" maxlength="300" placeholder="One sentence about what it does. Optional." aria-describedby="e-desc"></textarea>
+          <small class="err" id="e-desc" aria-live="polite"></small>
+        </label>
+
+        <p class="form-note" id="dup-note" aria-live="polite"></p>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="submit-cancel">Cancel</button>
+          <button type="submit" class="btn btn-amber" id="submit-go">Continue on GitHub</button>
+        </div>
+        <p class="form-alt">Prefer a native form? <a href="https://github.com/apt-6/atlas/issues/new?template=submit-link.yml" target="_blank" rel="noopener">Open the GitHub issue template</a>.</p>
+      </form>
+
+      <div id="submit-done" hidden>
+        <p class="done-mark">&#8599;</p>
+        <h3>Finish on GitHub</h3>
+        <p>A new tab should have opened with your submission pre-filled. Press <strong>Create</strong> there; the validation workflow takes over from there.</p>
+        <p><a class="btn btn-amber" id="submit-link" href="#" target="_blank" rel="noopener">Open the submission again</a></p>
+        <button type="button" class="link" id="submit-back">Edit details</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap noscript">
+      <p>The directory needs JavaScript to search its 6,767 entries. The raw data is available at <a href="data/links.json">data/links.json</a>.</p>
+    </div>
+  </noscript>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Logic tests
+        run: node tests/core.test.js
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Static site checks
+        run: python3 scripts/check_site.py
+
+      - name: Dataset rebuild is consistent
+        run: python3 scripts/build_data.py --reuse --check
+
+      - name: Approved submissions are valid
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, "scripts")
+          from build_data import normalise_url
+          payload = json.load(open("data/approved.json"))
+          seen = set()
+          for entry in payload.get("entries", []):
+              url, key = normalise_url(entry["url"])
+              assert key not in seen, f"duplicate approved URL: {url}"
+              seen.add(key)
+          print(f"{len(seen)} approved submission(s) valid")
+          PY

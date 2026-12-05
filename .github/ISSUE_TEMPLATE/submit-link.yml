@@ -1,0 +1,78 @@
+name: Submit a link
+description: Propose a public URL for the ATLAS directory. Duplicates are rejected automatically.
+title: "[Submit] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. Submissions are checked automatically for a valid
+        `http(s)` URL, a public host, and duplicates. A maintainer reviews the entry
+        before it is published.
+
+        Do not submit private, leaked, illegal, or credentialed URLs.
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      description: Public link to a project, service, dataset or directory.
+      placeholder: https://example.org/tool
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Short name, 2–120 characters.
+      placeholder: Project name
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Pick the closest fit.
+      options:
+        - Cryptocurrency & Financial Intelligence
+        - Dark Web Monitoring & Leak Intelligence
+        - Identity & Breach Intelligence
+        - Onion Search & Discovery
+        - OSINT & Reconnaissance
+        - Phishing & Fraud Intelligence
+        - Privacy & Anonymity
+        - Ransomware & Threat Actor Tracking
+        - Resource Lists & Directories
+        - Threat Intelligence Platforms
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - tool
+        - web-platform
+        - api-service
+        - browser-extension
+        - cli-tool
+        - container
+        - dashboard
+        - dataset
+        - desktop-app
+        - directory
+        - framework
+        - library
+        - mobile-app
+        - plugin
+        - research-project
+        - awesome-list
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One sentence, up to 300 characters.
+      placeholder: What does it do, and who is it for?
+    validations:
+      required: false

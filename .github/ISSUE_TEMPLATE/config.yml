@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse the directory
+    url: https://apt-6.github.io/atlas/
+    about: Search 6,765 curated security research resources before submitting.
+  - name: Report a broken or unsafe listing
+    url: https://github.com/apt-6/atlas/issues/new?labels=report&title=%5BReport%5D+
+    about: Flag a dead link, a duplicate or a listing that should be removed.

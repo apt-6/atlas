@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="64" height="64" role="img" aria-label="ATLAS compass rose">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0b0d"/>
+      <stop offset="1" stop-color="#15171b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#2b2f36" stroke-width="3"/>
+  <polygon points="343.7,168.3 294.2,237.6 274.4,217.8" fill="#7a5a22"/>
+  <polygon points="343.7,343.7 274.4,294.2 294.2,274.4" fill="#7a5a22"/>
+  <polygon points="168.3,343.7 217.8,274.4 237.6,294.2" fill="#7a5a22"/>
+  <polygon points="168.3,168.3 237.6,217.8 217.8,237.6" fill="#7a5a22"/>
+  <polygon points="256.0,78.0 277.0,212.0 235.0,212.0" fill="#d9a441"/>
+  <polygon points="434.0,256.0 300.0,277.0 300.0,235.0" fill="#d9a441"/>
+  <polygon points="256.0,434.0 235.0,300.0 277.0,300.0" fill="#d9a441"/>
+  <polygon points="78.0,256.0 212.0,235.0 212.0,277.0" fill="#d9a441"/>
+  <circle cx="256" cy="256" r="30" fill="#0a0b0d" stroke="#d9a441" stroke-width="3"/>
+  <circle cx="256" cy="256" r="9" fill="#f0cc86"/>
+</svg>

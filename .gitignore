@@ -1,0 +1,11 @@
+# dependencies and local noise
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# generated local files
+.DS_Store
+Thumbs.db
+*.log

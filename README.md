@@ -1,8 +1,8 @@
 # ATLAS
 
 **A curated, searchable index of security research.**
-OSINT, threat intelligence, dark-web monitoring and privacy resources — 6,767
-entries, ten categories, no duplicates.
+OSINT, threat intelligence, dark-web monitoring and privacy resources — ten
+categories, no duplicates.
 
 **Browse: https://apt-6.github.io/atlas/**
 
@@ -77,8 +77,8 @@ query parameters are sorted. `http://Example.com/x/` and
 }
 ```
 
-Rows are arrays rather than objects to keep the payload at ~1.6 MiB for
-6,767 entries. The bulk is generated from the
+Rows are arrays rather than objects to keep the payload small (about 1.6 MiB
+for roughly 6,800 entries). The bulk is generated from the
 [darkweb-monitor-research](https://github.com/ovulndeveloper/darkweb-monitor-research)
 index; accepted community submissions live in `data/approved.json` and are
 merged on every build.

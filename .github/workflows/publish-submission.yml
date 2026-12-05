@@ -78,22 +78,28 @@ jobs:
           RESULT="$RUNNER_TEMP/result.json"
           STATUS=$(jq -r '.status' "$RESULT")
           if [ "$STATUS" = "valid" ]; then
-            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "### 🚀 Published
-
-The entry is in \`data/approved.json\` and the dataset has been rebuilt.
-
-- Directory: https://apt-6.github.io/atlas/
-- Commit: https://github.com/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)
-
-Pages refreshes from \`main\` / \`docs\` in about a minute."
+            {
+              echo "### 🚀 Published"
+              echo
+              echo "The entry is in \`data/approved.json\` and the dataset has been rebuilt."
+              echo
+              echo "- Directory: https://apt-6.github.io/atlas/"
+              echo "- Commit: https://github.com/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)"
+              echo
+              echo "Pages refreshes from \`main\` / \`docs\` in about a minute."
+            } > "$RUNNER_TEMP/comment.md"
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
             gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
           else
-            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "### Cannot publish
-
-The entry failed validation on the server:
-
-$(jq -r '.errors[]?' "$RESULT" | sed 's/^/- /')
-
-Remove the \`accepted\` label, fix the fields and try again."
+            {
+              echo "### Cannot publish"
+              echo
+              echo "The entry failed validation on the server:"
+              echo
+              jq -r '.errors[]?' "$RESULT" | sed 's/^/- /'
+              echo
+              echo "Remove the \`accepted\` label, fix the fields and try again."
+            } > "$RUNNER_TEMP/comment.md"
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
             gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label accepted || true
           fi

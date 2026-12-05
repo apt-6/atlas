@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
 
 concurrency:
   group: publish-submission
@@ -59,6 +60,7 @@ jobs:
         if: steps.validate.outputs.status == 'valid'
         env:
           NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -69,6 +71,9 @@ jobs:
             git commit -m "Publish submission #$NUMBER"
             git push
           fi
+          # Pushes made with GITHUB_TOKEN do not trigger workflows, so ask
+          # Pages for a build explicitly.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true
 
       - name: Comment the result
         env:

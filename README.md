@@ -7,7 +7,9 @@ categories, no duplicates.
 **Browse: https://apt-6.github.io/atlas/**
 
 [![validate](https://github.com/apt-6/atlas/actions/workflows/validate.yml/badge.svg)](https://github.com/apt-6/atlas/actions/workflows/validate.yml)
-[![pages](https://github.com/apt-6/atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/apt-6/atlas/actions/workflows/pages.yml)
+[![site: live](https://img.shields.io/badge/site-live-54e3a1)](https://apt-6.github.io/atlas/)
+[![license: MIT](https://img.shields.io/badge/license-MIT-d9a441)](#license)
+[![release](https://img.shields.io/github/v/release/apt-6/atlas?color=d9a441)](https://github.com/apt-6/atlas/releases)
 
 ![ATLAS](docs/assets/og.png)
 
@@ -142,7 +144,32 @@ dual-use; inclusion is not endorsement. Use them lawfully and at your own
 risk. Report a broken or unsafe listing with the
 [report issue](https://github.com/apt-6/atlas/issues/new?labels=report&title=%5BReport%5D+).
 
+## Related
+
+Part of [apt-6](https://github.com/apt-6), local-first tools for people who handle
+sensitive data:
+
+| Project | Reach for it when |
+| --- | --- |
+| [phishlens](https://github.com/apt-6/phishlens) | you need to know whether a URL is a phishing attempt |
+| [masklog](https://github.com/apt-6/masklog) | you need to share a log without the secrets in it |
+| [linkclean](https://github.com/apt-6/linkclean) | you need to share a link without the tracking in it |
+| [tools](https://github.com/apt-6/tools) | you want all four utilities in one browser page |
+
+### Keeping it current
+
+A listing gets stale the day the site behind it moves. Report one from the site
+or with the `report` label, and the de-duplication rules mean you will not be
+told to search first. If the index saved you an afternoon:
+**[
+★
+ star apt-6/atlas](https://github.com/apt-6/atlas)**.
+
 ## License
 
-Code and site: MIT. The dataset is a factual index of public URLs; the
-descriptions are short summaries. See [LICENSE](LICENSE).
+Code and site: MIT, see [LICENSE](LICENSE). The dataset (`docs/data/links.json`,
+`data/approved.json`) is a factual index of public URLs; the descriptions are
+short summaries. It is provided under the same terms, without warranty of
+accuracy, availability or fitness for any purpose.
+
+If you cite the index in research, use [CITATION.cff](CITATION.cff).

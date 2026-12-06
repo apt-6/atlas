@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this index in research, teaching or a tool, cite it as below."
+title: "ATLAS: a curated index of OSINT, threat-intelligence, dark-web monitoring and privacy resources"
+abstract: >-
+  A static, searchable directory of public security-research resources, each
+  entry reviewed with a title, category, resource type and one-line description.
+  The index is a factual list of public URLs; it contains no exploit code and no
+  personal data.
+type: dataset
+authors:
+  - name: "Onionvuln-Ai (apt-6)"
+    website: "https://github.com/apt-6"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+url: "https://apt-6.github.io/atlas/"
+repository-code: "https://github.com/apt-6/atlas"
+keywords:
+  - osint
+  - threat intelligence
+  - dark web monitoring
+  - privacy
+  - security research
+  - directory
+  - dataset

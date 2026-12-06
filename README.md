@@ -161,9 +161,7 @@ sensitive data:
 A listing gets stale the day the site behind it moves. Report one from the site
 or with the `report` label, and the de-duplication rules mean you will not be
 told to search first. If the index saved you an afternoon:
-**[
-★
- star apt-6/atlas](https://github.com/apt-6/atlas)**.
+**[★ star apt-6/atlas](https://github.com/apt-6/atlas)**.
 
 ## License
 

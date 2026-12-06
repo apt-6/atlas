@@ -30,6 +30,14 @@
 <body>
   <a class="skip" href="#directory">Skip to directory</a>
 
+  <div class="statusbar">
+    <div class="wrap statusbar-inner">
+      <span class="sb-left">apt-6<span class="sb-sep">/</span>atlas</span>
+      <span class="sb-mid"><span class="dot" aria-hidden="true"></span>read-only index</span>
+      <span class="sb-right">public sources &middot; no account</span>
+    </div>
+  </div>
+
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="./" aria-label="ATLAS home">
@@ -49,10 +57,25 @@
 
   <main>
     <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="kicker">Curated security index · <span id="hero-updated">updated 2026</span></p>
-        <h1>An atlas of <span class="accent">security research.</span></h1>
-        <p class="lede">OSINT, threat-intelligence and privacy resources — reviewed, categorised and free of duplicates. Built for analysts, defenders and independent researchers.</p>
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="kicker">Curated security index · <span id="hero-updated">updated 2026</span></p>
+          <h1>An atlas of <span class="accent">security research.</span></h1>
+          <p class="lede">OSINT, threat-intelligence and privacy resources — reviewed, categorised and free of duplicates. Built for analysts, defenders and independent researchers.</p>
+        </div>
+
+        <figure class="specimen" aria-label="Anatomy of a directory entry">
+          <figcaption><span>fig. 01</span><span>entry anatomy</span></figcaption>
+          <dl class="spec-rows">
+            <div class="spec-row"><dt>no.</dt><dd class="mono">0142</dd></div>
+            <div class="spec-row"><dt>title</dt><dd class="serif">Online investigation toolkit</dd></div>
+            <div class="spec-row"><dt>host</dt><dd class="mono">example.org</dd></div>
+            <div class="spec-row"><dt>category</dt><dd>Research</dd></div>
+            <div class="spec-row"><dt>type</dt><dd>Guide</dd></div>
+            <div class="spec-row"><dt>state</dt><dd class="ok">public &middot; reviewed</dd></div>
+          </dl>
+          <p class="spec-note">Illustrative record. The live index loads from <code>data/links.json</code>; nothing is fetched from the sites it lists.</p>
+        </figure>
       </div>
 
       <dl class="stats" aria-label="Directory statistics">
@@ -132,6 +155,7 @@
       <div class="footer-about">
         <p><strong>ATLAS</strong> is an <a href="https://github.com/apt-6">apt-6</a> project. Data is generated from <a id="source-link" href="https://github.com/ovulndeveloper/darkweb-monitor-research" target="_blank" rel="noopener">the upstream research index</a>.</p>
         <p class="muted">Listings are public links collected for defensive security research and education. Inclusion is not endorsement. Some entries are dual-use tools — use them lawfully and at your own risk.</p>
+        <p class="colophon">Set in the system serif and monospace. No webfonts, no analytics, no third-party scripts.</p>
       </div>
       <div class="footer-meta">
         <p id="build-meta">—</p>
